@@ -1,47 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color" content="#080808">
 
     <meta name="description"
-        content="Submit suspected WhatsApp scam complaints to Alpha Scam Justice for review.">
+        content="Report suspected WhatsApp scams to ALPHA SCAM JUSTICE for review.">
 
     <title>Submit a Complaint | ALPHA SCAM JUSTICE</title>
 
     <link rel="stylesheet" href="css/style.css">
+
 </head>
 
 <body>
 
     <!-- NAVIGATION -->
+
     <nav class="navbar">
 
         <a href="index.html" class="logo">
+
             <span class="logo-icon">A</span>
 
             <span>
                 ALPHA <strong>SCAM JUSTICE</strong>
             </span>
+
         </a>
 
         <div class="nav-links">
+
             <a href="index.html">Home</a>
+
             <a href="complaints.html">Report a Scam</a>
+
         </div>
 
     </nav>
 
 
-    <!-- COMPLAINT PAGE -->
+    <!-- MAIN CONTENT -->
+
     <main class="complaint-page">
 
-        <!-- HEADING -->
+
+        <!-- PAGE HEADING -->
+
         <section class="complaint-heading">
 
-            <span class="section-label">COMMUNITY PROTECTION</span>
+            <span class="section-label">
+                COMMUNITY PROTECTION
+            </span>
 
             <h1>
                 Report a <span>Suspected Scam</span>
@@ -57,6 +72,7 @@
 
 
         <!-- IMPORTANT NOTICE -->
+
         <div class="complaint-notice">
 
             <strong>Important Notice</strong>
@@ -71,14 +87,17 @@
 
 
         <!-- COMPLAINT FORM -->
-        <form id="complaintForm">
+
+        <form id="complaintForm" class="complaint-form">
+
 
             <h2 class="form-section-title">
                 Complaint Information
             </h2>
 
 
-            <!-- WHATSAPP NUMBER -->
+            <!-- PHONE NUMBER -->
+
             <div class="form-group">
 
                 <label for="phone">
@@ -103,6 +122,7 @@
 
 
             <!-- CATEGORY -->
+
             <div class="form-group">
 
                 <label for="category">
@@ -115,7 +135,9 @@
                     required
                 >
 
-                    <option value="">Select a category</option>
+                    <option value="">
+                        Select a category
+                    </option>
 
                     <option value="payment">
                         Payment Scam
@@ -147,6 +169,7 @@
 
 
             <!-- INCIDENT DATE -->
+
             <div class="form-group">
 
                 <label for="date">
@@ -163,6 +186,7 @@
 
 
             <!-- DESCRIPTION -->
+
             <div class="form-group">
 
                 <label for="description">
@@ -175,7 +199,7 @@
                     rows="6"
                     minlength="30"
                     maxlength="3000"
-                    placeholder="Explain what happened, what was promised, and why you suspect this account..."
+                    placeholder="Explain what happened and why you suspect this account..."
                     required
                 ></textarea>
 
@@ -186,12 +210,15 @@
             </div>
 
 
+            <!-- CONTACT INFORMATION -->
+
             <h2 class="form-section-title">
                 Your Contact Information
             </h2>
 
 
             <!-- REPORTER NAME -->
+
             <div class="form-group">
 
                 <label for="reporter">
@@ -211,6 +238,7 @@
 
 
             <!-- EMAIL -->
+
             <div class="form-group">
 
                 <label for="email">
@@ -234,12 +262,13 @@
             </div>
 
 
+            <!-- EVIDENCE -->
+
             <h2 class="form-section-title">
                 Supporting Evidence
             </h2>
 
 
-            <!-- EVIDENCE UPLOAD -->
             <div class="form-group">
 
                 <label for="evidence">
@@ -259,9 +288,8 @@
                     Evidence uploads are temporarily unavailable
                     while secure private storage is being configured.
 
-                    Please do not include passwords, verification
-                    codes, or other sensitive information in your
-                    complaint description.
+                    Do not include passwords, verification codes,
+                    or other sensitive information in your description.
 
                 </div>
 
@@ -269,6 +297,7 @@
 
 
             <!-- CONSENT -->
+
             <div class="consent-box">
 
                 <label for="consent">
@@ -292,7 +321,8 @@
             </div>
 
 
-            <!-- SUBMIT -->
+            <!-- SUBMIT BUTTON -->
+
             <button
                 type="submit"
                 class="submit-button"
@@ -301,7 +331,8 @@
             </button>
 
 
-            <!-- FOOTER NOTICE -->
+            <!-- FORM FOOTER -->
+
             <div class="form-footer">
 
                 <p>
@@ -323,7 +354,8 @@
 
 
     <!-- FOOTER -->
-    <footer class="footer">
+
+    <footer>
 
         <p>
             &copy; 2026 ALPHA SCAM JUSTICE.
@@ -333,14 +365,18 @@
     </footer>
 
 
-    <!-- SUPABASE CONNECTION -->
+    <!-- SUPABASE -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- PROJECT CONFIGURATION -->
+    <!-- CONFIGURATION -->
+
     <script src="js/config.js"></script>
 
-    <!-- COMPLAINT SUBMISSION SYSTEM -->
+    <!-- COMPLAINT SYSTEM -->
+
     <script src="js/complaints.js"></script>
 
 </body>
+
 </html>
