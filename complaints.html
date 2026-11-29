@@ -4,96 +4,154 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Submit a suspected WhatsApp scam complaint to Alpha Scam Justice.">
+    <meta name="theme-color" content="#080808">
 
-    <title>Submit a Complaint | Alpha Scam Justice</title>
+    <meta name="description"
+        content="Submit suspected WhatsApp scam complaints to Alpha Scam Justice for review.">
+
+    <title>Submit a Complaint | ALPHA SCAM JUSTICE</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <header class="navbar">
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
         <a href="index.html" class="logo">
             <span class="logo-icon">A</span>
-            <span>ALPHA <strong>SCAM JUSTICE</strong></span>
+
+            <span>
+                ALPHA <strong>SCAM JUSTICE</strong>
+            </span>
         </a>
 
-        <nav>
+        <div class="nav-links">
             <a href="index.html">Home</a>
-            <a href="index.html#about">About</a>
-            <a href="index.html#safety">Safety</a>
-        </nav>
-    </header>
+            <a href="complaints.html">Report a Scam</a>
+        </div>
 
+    </nav>
+
+
+    <!-- COMPLAINT PAGE -->
     <main class="complaint-page">
 
-        <div class="complaint-heading">
+        <!-- HEADING -->
+        <section class="complaint-heading">
 
-            <span class="small-heading">COMMUNITY REPORTING SYSTEM</span>
+            <span class="section-label">COMMUNITY PROTECTION</span>
 
-            <h1>Submit a <span>Complaint.</span></h1>
+            <h1>
+                Report a <span>Suspected Scam</span>
+            </h1>
 
             <p>
-                Provide accurate information about the suspected
-                scam so our review team can investigate your report.
+                Help protect others by reporting suspicious WhatsApp
+                accounts and activities. Every submission is reviewed
+                before any public warning is issued.
+            </p>
+
+        </section>
+
+
+        <!-- IMPORTANT NOTICE -->
+        <div class="complaint-notice">
+
+            <strong>Important Notice</strong>
+
+            <p>
+                Submitting a complaint does not automatically prove
+                that someone is guilty of scamming. Information must
+                be reviewed and verified before any warning is published.
             </p>
 
         </div>
 
-        <div class="complaint-notice">
-            <strong>⚠ Important:</strong>
-            Submitting a complaint does not automatically mean
-            that the reported person has committed fraud.
-            Every report must be reviewed.
-        </div>
 
-        <form class="complaint-form" id="complaintForm">
+        <!-- COMPLAINT FORM -->
+        <form id="complaintForm">
 
-            <div class="form-section-title">
-                <span>01</span>
-                <h2>Incident Information</h2>
-            </div>
+            <h2 class="form-section-title">
+                Complaint Information
+            </h2>
 
+
+            <!-- WHATSAPP NUMBER -->
             <div class="form-group">
 
-                <label for="phone">Reported WhatsApp Number *</label>
+                <label for="phone">
+                    Reported WhatsApp Number *
+                </label>
 
                 <input
                     type="tel"
                     id="phone"
                     name="phone"
-                    placeholder="Example: +263 77 123 4567"
+                    placeholder="+263 77 123 4567"
                     required
+                    maxlength="25"
+                    autocomplete="off"
                 >
 
                 <small>
-                    Include the country code if possible.
+                    Include the country code where possible.
                 </small>
 
             </div>
 
+
+            <!-- CATEGORY -->
             <div class="form-group">
 
-                <label for="category">Type of Suspected Scam *</label>
+                <label for="category">
+                    Type of Suspected Scam *
+                </label>
 
-                <select id="category" name="category" required>
+                <select
+                    id="category"
+                    name="category"
+                    required
+                >
 
                     <option value="">Select a category</option>
-                    <option value="payment">Payment scam</option>
-                    <option value="impersonation">Impersonation</option>
-                    <option value="fake-investment">Fake investment</option>
-                    <option value="phishing">Suspicious links or phishing</option>
-                    <option value="fake-business">Fake business or services</option>
-                    <option value="other">Other</option>
+
+                    <option value="payment">
+                        Payment Scam
+                    </option>
+
+                    <option value="impersonation">
+                        Impersonation
+                    </option>
+
+                    <option value="fake-investment">
+                        Fake Investment
+                    </option>
+
+                    <option value="phishing">
+                        Phishing or Suspicious Links
+                    </option>
+
+                    <option value="fake-business">
+                        Fake Business
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
 
                 </select>
 
             </div>
 
+
+            <!-- INCIDENT DATE -->
             <div class="form-group">
 
-                <label for="date">When Did It Happen?</label>
+                <label for="date">
+                    Date of Incident
+                </label>
 
                 <input
                     type="date"
@@ -103,9 +161,13 @@
 
             </div>
 
+
+            <!-- DESCRIPTION -->
             <div class="form-group">
 
-                <label for="description">Describe What Happened *</label>
+                <label for="description">
+                    Describe What Happened *
+                </label>
 
                 <textarea
                     id="description"
@@ -113,7 +175,7 @@
                     rows="6"
                     minlength="30"
                     maxlength="3000"
-                    placeholder="Explain what happened. Include relevant details, but do not share passwords, PINs or banking credentials."
+                    placeholder="Explain what happened, what was promised, and why you suspect this account..."
                     required
                 ></textarea>
 
@@ -123,115 +185,162 @@
 
             </div>
 
-            <div class="form-section-title">
-                <span>02</span>
-                <h2>Your Information</h2>
-            </div>
 
+            <h2 class="form-section-title">
+                Your Contact Information
+            </h2>
+
+
+            <!-- REPORTER NAME -->
             <div class="form-group">
 
-                <label for="reporter">Your Name</label>
+                <label for="reporter">
+                    Your Name (Optional)
+                </label>
 
                 <input
                     type="text"
                     id="reporter"
                     name="reporter"
+                    placeholder="Enter your name"
                     maxlength="80"
-                    placeholder="Your name (optional)"
+                    autocomplete="name"
                 >
 
             </div>
 
+
+            <!-- EMAIL -->
             <div class="form-group">
 
-                <label for="email">Contact Email (Optional)</label>
+                <label for="email">
+                    Email Address (Optional)
+                </label>
 
                 <input
                     type="email"
                     id="email"
                     name="email"
-                    maxlength="254"
                     placeholder="example@email.com"
+                    maxlength="254"
+                    autocomplete="email"
                 >
 
                 <small>
-                    Only provide this if you want us to contact you.
+                    Provide an email if you may need to be contacted
+                    about your complaint.
                 </small>
 
             </div>
 
-            <div class="form-section-title">
-                <span>03</span>
-                <h2>Supporting Evidence</h2>
-            </div>
 
-            <div class="evidence-notice">
-                Evidence uploads will be enabled after our secure
-                storage system is configured.
-            </div>
+            <h2 class="form-section-title">
+                Supporting Evidence
+            </h2>
 
+
+            <!-- EVIDENCE UPLOAD -->
             <div class="form-group">
 
-                <label for="evidence">Evidence Files</label>
+                <label for="evidence">
+                    Upload Supporting Evidence
+                </label>
 
                 <input
                     type="file"
                     id="evidence"
                     name="evidence"
-                    accept="image/jpeg,image/png,application/pdf"
+                    accept="image/*,.pdf"
                     disabled
                 >
 
-                <small>
-                    Screenshots and documents will be supported
-                    in the next development stage.
-                </small>
+                <div class="evidence-notice">
+
+                    Evidence uploads are temporarily unavailable
+                    while secure private storage is being configured.
+
+                    Please do not include passwords, verification
+                    codes, or other sensitive information in your
+                    complaint description.
+
+                </div>
 
             </div>
 
+
+            <!-- CONSENT -->
             <div class="consent-box">
 
-                <input
-                    type="checkbox"
-                    id="consent"
-                    required
-                >
-
                 <label for="consent">
-                    I confirm that the information I have provided
-                    is accurate to the best of my knowledge. I
-                    understand that submitting this complaint does
-                    not establish that someone is guilty.
+
+                    <input
+                        type="checkbox"
+                        id="consent"
+                        name="consent"
+                        required
+                    >
+
+                    <span>
+                        I confirm that the information I have provided
+                        is accurate to the best of my knowledge. I
+                        understand that false or misleading reports
+                        may harm innocent people.
+                    </span>
+
                 </label>
 
             </div>
 
-            <button type="submit" class="submit-button">
-                Submit Complaint →
+
+            <!-- SUBMIT -->
+            <button
+                type="submit"
+                class="submit-button"
+            >
+                Submit Complaint
             </button>
 
-            <p class="form-footer">
-                🔒 Your information will be handled through
-                our private complaint system once connected.
-            </p>
+
+            <!-- FOOTER NOTICE -->
+            <div class="form-footer">
+
+                <p>
+                    Your complaint will initially be marked as
+                    <strong>Pending Review</strong>.
+                </p>
+
+                <p>
+                    Complaints are not automatically published.
+                    ALPHA SCAM JUSTICE cannot directly ban or suspend
+                    WhatsApp accounts.
+                </p>
+
+            </div>
 
         </form>
 
     </main>
 
-    <footer>
 
-        <div class="footer-logo">
-            ALPHA <strong>SCAM JUSTICE</strong>
-        </div>
+    <!-- FOOTER -->
+    <footer class="footer">
 
-        <p>Building safer digital communities.</p>
-
-        <p class="copyright">
-            © 2026 Alpha Scam Justice. All rights reserved.
+        <p>
+            &copy; 2026 ALPHA SCAM JUSTICE.
+            Community awareness and protection.
         </p>
 
     </footer>
+
+
+    <!-- SUPABASE CONNECTION -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- PROJECT CONFIGURATION -->
+    <script src="js/config.js"></script>
+
+    <!-- COMPLAINT SUBMISSION SYSTEM -->
+    <script src="js/complaints.js"></script>
 
 </body>
 </html>
