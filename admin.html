@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>Admin Dashboard | ALPHA SCAM JUSTICE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">A</span>
+        <span>ALPHA <strong>SCAM JUSTICE</strong></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="complaints.html">Report a Scam</a>
+    </div>
+</nav>
+
+<main class="complaint-page">
+
+    <section class="complaint-heading">
+        <span class="section-label">RESTRICTED ACCESS</span>
+        <h1>Admin <span>Dashboard</span></h1>
+        <p>Authorised complaint review centre.</p>
+    </section>
+
+    <!-- LOGIN -->
+
+    <section id="loginSection" class="complaint-form">
+
+        <h2 class="form-section-title">Administrator Login</h2>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="adminEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="adminEmail"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="submit-button">
+                Login
+            </button>
+
+            <p id="loginMessage" class="form-footer"></p>
+
+        </form>
+
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboardSection" style="display:none;">
+
+        <div class="complaint-form">
+
+            <h2>Complaint Management</h2>
+
+            <p id="adminWelcome" class="form-footer"></p>
+
+            <button
+                id="refreshButton"
+                class="secondary-button"
+                type="button"
+            >
+                Refresh Complaints
+            </button>
+
+            <button
+                id="logoutButton"
+                class="submit-button"
+                type="button"
+                style="margin-top:15px;"
+            >
+                Sign Out
+            </button>
+
+            <p id="dashboardMessage" class="form-footer"></p>
+
+        </div>
+
+        <div id="complaintsList"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 ALPHA SCAM JUSTICE.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>
