@@ -1,33 +1,172 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Alpha Scam Justice helps people report suspicious WhatsApp activity and review verified scam warnings.">
 
-    <meta name="description" content="Alpha Scam Justice helps people report suspicious WhatsApp activity and review verified scam warnings.">
+<title>Alpha Scam Justice | Report. Verify. Protect.</title>
 
-    <title>Alpha Scam Justice | Report. Verify. Protect.</title>
+<link rel="stylesheet" href="css/style.css">
 
-    <link rel="stylesheet" href="css/style.css">
-</head>
+<style>
+    [hidden] {
+        display: none !important;
+    }
 
-<body>
+    .panel-switcher {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 15px;
+        background: #0d0d0d;
+        border-bottom: 1px solid #292929;
+    }
 
-    <header class="navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">A</span>
-            <span>ALPHA <strong>SCAM JUSTICE</strong></span>
+    .panel-switcher button {
+        padding: 11px 22px;
+        background: #191919;
+        color: #aaa;
+        border: 1px solid #333;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .panel-switcher button.active {
+        background: #e50914;
+        color: white;
+        border-color: #e50914;
+    }
+
+    .admin-page-heading {
+        padding: 55px 20px 15px;
+        text-align: center;
+    }
+
+    .admin-page-heading .small-heading {
+        color: #e50914;
+        letter-spacing: 3px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .admin-page-heading h1 {
+        font-size: clamp(30px, 5vw, 43px);
+        margin: 12px 0;
+    }
+
+    .admin-page-heading p {
+        color: #aaa;
+    }
+
+    .admin-container {
+        padding-top: 25px;
+    }
+
+    .admin-login input {
+        width: 100%;
+        padding: 13px;
+        margin: 8px 0 18px;
+        color: white;
+        background: #080808;
+        border: 1px solid #333;
+        border-radius: 6px;
+        outline: none;
+    }
+
+    .admin-login input:focus {
+        border-color: #e50914;
+    }
+
+    .admin-login label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .admin-login button,
+    .admin-actions button,
+    .complaint-card button {
+        padding: 11px 17px;
+        border: none;
+        border-radius: 6px;
+        background: #e50914;
+        color: white;
+        font-weight: 700;
+    }
+
+    .admin-actions button.btn-outline {
+        background: transparent;
+        border: 1px solid #444;
+    }
+
+    .admin-actions button:hover,
+    .admin-login button:hover,
+    .complaint-card button:hover {
+        background: #a90009;
+    }
+
+    .admin-error {
+        color: #ff7777;
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    @media (max-width: 500px) {
+        .panel-switcher {
+            gap: 8px;
+        }
+
+        .panel-switcher button {
+            flex: 1;
+            padding: 11px 8px;
+        }
+    }
+</style>
+
+</head><body><!-- HEADER -->
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        <span class="logo-icon">A</span>
+        <span>ALPHA <strong>SCAM JUSTICE</strong></span>
+    </a>
+
+    <nav>
+        <a href="#home" id="homeLink">Home</a>
+        <a href="#about" id="aboutLink">About</a>
+        <a href="#safety" id="safetyLink">Safety</a>
+        <a href="complaints.html" id="reportLink" class="nav-button">
+            Report a Scam
         </a>
+    </nav>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#safety">Safety</a>
-            <a href="#report" class="nav-button">Report a Scam</a>
-        </nav>
-    </header>
+</header>
+
+
+<!-- PUBLIC / ADMIN SWITCHER -->
+
+<div class="panel-switcher">
+
+    <button type="button" id="publicTab" class="active">
+        🌐 PUBLIC
+    </button>
+
+    <button type="button" id="adminTab">
+        🔒 ADMIN PANEL
+    </button>
+
+</div>
+
+
+<!-- PUBLIC WEBSITE -->
+
+<div id="publicView">
 
     <main>
+
+        <!-- HERO -->
 
         <section class="hero" id="home">
 
@@ -49,13 +188,15 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#report" class="primary-button">
+
+                    <a href="complaints.html" class="primary-button">
                         Report a Scam →
                     </a>
 
                     <a href="#about" class="secondary-button">
                         Learn More
                     </a>
+
                 </div>
 
                 <div class="hero-note">
@@ -64,6 +205,7 @@
                 </div>
 
             </div>
+
 
             <div class="hero-card">
 
@@ -92,49 +234,74 @@
 
         </section>
 
+
+        <!-- FEATURES -->
+
         <section class="features" id="about">
 
             <div class="section-heading">
+
                 <span class="small-heading">OUR MISSION</span>
+
                 <h2>Making Digital Spaces Safer.</h2>
+
                 <p>
                     We provide tools that help communities identify,
                     document and respond to suspected online scams.
                 </p>
+
             </div>
+
 
             <div class="feature-grid">
 
                 <article class="feature">
+
                     <div class="feature-icon">📢</div>
+
                     <h3>Report Suspicious Activity</h3>
+
                     <p>
                         Submit complaints about suspected scams
                         through a structured reporting process.
                     </p>
+
                 </article>
 
+
                 <article class="feature">
+
                     <div class="feature-icon">🔍</div>
+
                     <h3>Review Reports</h3>
+
                     <p>
                         Reports are reviewed before any warning
                         is published publicly.
                     </p>
+
                 </article>
 
+
                 <article class="feature">
+
                     <div class="feature-icon">🛡️</div>
+
                     <h3>Protect Communities</h3>
+
                     <p>
                         Access safety information and learn
                         how to recognise suspicious behaviour.
                     </p>
+
                 </article>
 
             </div>
 
         </section>
+
+
+        <!-- REPORT SECTION -->
 
         <section class="report-section" id="report">
 
@@ -157,6 +324,9 @@
 
         </section>
 
+
+        <!-- SAFETY -->
+
         <section class="safety-section" id="safety">
 
             <span class="small-heading">IMPORTANT INFORMATION</span>
@@ -175,21 +345,217 @@
 
     </main>
 
-    <footer>
+</div>
 
-        <div class="footer-logo">
-            ALPHA <strong>SCAM JUSTICE</strong>
-        </div>
 
-        <p>
-            Building safer digital communities.
-        </p>
+<!-- ADMIN PANEL -->
 
-        <p class="copyright">
-            © 2026 Alpha Scam Justice. All rights reserved.
-        </p>
+<div id="adminView" hidden>
 
-    </footer>
+    <div class="admin-page-heading">
+
+        <span class="small-heading">RESTRICTED ACCESS</span>
+
+        <h1>Admin Dashboard</h1>
+
+        <p>Authorised complaint review centre.</p>
+
+    </div>
+
+
+    <div class="admin-container">
+
+        <!-- LOGIN -->
+
+        <section id="loginSection" class="admin-login">
+
+            <h2>Administrator Login</h2>
+
+            <p>
+                Sign in using your authorised administrator account.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="adminEmail">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="username"
+                >
+
+                <label for="adminPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button type="submit">
+                    Secure Login →
+                </button>
+
+                <div id="loginMessage" class="admin-error"></div>
+
+            </form>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboardSection" hidden>
+
+            <div class="admin-dashboard-header">
+
+                <div>
+                    <h2>Complaint Management</h2>
+                    <p id="adminWelcome">
+                        Administrator dashboard
+                    </p>
+                </div>
+
+                <div class="admin-actions">
+
+                    <button
+                        type="button"
+                        id="refreshButton"
+                    >
+                        Refresh Complaints
+                    </button>
+
+                    <button
+                        type="button"
+                        id="logoutButton"
+                        class="btn-outline"
+                    >
+                        Sign Out
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <p id="dashboardMessage" class="admin-message">
+                Loading complaints...
+            </p>
+
+
+            <div id="complaintsList"></div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        ALPHA <strong>SCAM JUSTICE</strong>
+    </div>
+
+    <p>
+        Building safer digital communities.
+    </p>
+
+    <p class="copyright">
+        © 2026 Alpha Scam Justice. All rights reserved.
+    </p>
+
+</footer>
+
+
+<!-- PANEL SWITCHING -->
+
+<script>
+    const publicTab = document.getElementById("publicTab");
+    const adminTab = document.getElementById("adminTab");
+
+    const publicView = document.getElementById("publicView");
+    const adminView = document.getElementById("adminView");
+
+    const publicLinks = [
+        document.getElementById("homeLink"),
+        document.getElementById("aboutLink"),
+        document.getElementById("safetyLink"),
+        document.getElementById("reportLink")
+    ];
+
+    function showPanel(panel, remember = true) {
+
+        if (panel === "admin") {
+
+            publicView.hidden = true;
+            adminView.hidden = false;
+
+            publicTab.classList.remove("active");
+            adminTab.classList.add("active");
+
+            publicLinks.forEach(link => {
+                link.style.display = "none";
+            });
+
+        } else {
+
+            adminView.hidden = true;
+            publicView.hidden = false;
+
+            adminTab.classList.remove("active");
+            publicTab.classList.add("active");
+
+            publicLinks.forEach(link => {
+                link.style.display = "";
+            });
+
+        }
+
+        if (remember) {
+            localStorage.setItem("asj_selected_panel", panel);
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    publicTab.addEventListener("click", () => {
+        showPanel("public");
+    });
+
+    adminTab.addEventListener("click", () => {
+        showPanel("admin");
+    });
+
+    // Restore the last selected panel after refreshing.
+    const savedPanel = localStorage.getItem("asj_selected_panel");
+
+    showPanel(savedPanel === "admin" ? "admin" : "public", false);
+</script>
+
+
+<!-- SUPABASE AND ADMIN FUNCTIONALITY -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/config.js"></script>
+
+<script src="js/admin.js"></script>
 
 </body>
 </html>
