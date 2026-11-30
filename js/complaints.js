@@ -1,6 +1,7 @@
-// © 2026 ALPHA
-// ALPHA SCAM JUSTICE
-// Complaint submission system
+// © 2026 ALPHA SCAM JUSTICE
+// Complaint Submission + Secure Evidence Upload
+
+"use strict";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -9,92 +10,171 @@ const supabaseClient = window.supabase.createClient(
 
 const complaintForm = document.getElementById("complaintForm");
 
-if (complaintForm) {
-    complaintForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
+const evidenceInput = document.getElementById("evidence");
 
-        const submitButton = complaintForm.querySelector(
-            'button[type="submit"]'
-        );
+const submitButton = complaintForm.querySelector(
+    'button[type="submit"]'
+);
+
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+const ALLOWED_TYPES = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "application/pdf"
+];
+
+
+// ==========================================
+// SUBMIT COMPLAINT
+// ==========================================
+
+complaintForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
 
         const phone = document.getElementById("phone").value.trim();
+
         const category = document.getElementById("category").value;
-        const date = document.getElementById("date").value;
-        const description = document.getElementById("description").value.trim();
-        const reporter = document.getElementById("reporter").value.trim();
-        const email = document.getElementById("email").value.trim();
+
+        const date = document.getElementById("date").value || null;
+
+        const description = document
+            .getElementById("description")
+            .value.trim();
+
+        const reporter = document
+            .getElementById("reporter")
+            .value.trim();
+
+        const email = document
+            .getElementById("email")
+            .value.trim();
+
         const consent = document.getElementById("consent").checked;
 
+        const evidence = evidenceInput.files[0];
+
+        // VALIDATION
+
         if (!consent) {
-            alert("Please agree to the submission terms.");
-            return;
+            throw new Error("Please accept the submission declaration.");
         }
 
         if (description.length < 30 || description.length > 3000) {
-            alert("Your description must contain between 30 and 3000 characters.");
-            return;
+            throw new Error("Description must contain 30–3000 characters.");
         }
 
-        const phonePattern = /^[+0-9][0-9 ()-]{5,24}$/;
-
-        if (!phonePattern.test(phone)) {
-            alert("Please enter a valid WhatsApp number.");
-            return;
+        if (!/^\+?[0-9\s()-]{7,20}$/.test(phone)) {
+            throw new Error("Please enter a valid phone number.");
         }
 
-        // Generate a reference code in the browser.
-        // This avoids needing public permission to read database records.
+        if (evidence) {
 
-        const randomCode = crypto.randomUUID()
-            .replace(/-/g, "")
-            .substring(0, 10)
-            .toUpperCase();
-
-        const reportCode = `ASJ-${randomCode}`;
-
-        const complaint = {
-            report_code: reportCode,
-            reported_phone: phone,
-            category: category,
-            incident_date: date || null,
-            description: description,
-            reporter_name: reporter || null,
-            contact_email: email || null,
-            status: "pending"
-        };
-
-        try {
-            submitButton.disabled = true;
-            submitButton.textContent = "Submitting...";
-
-            const { error } = await supabaseClient
-                .from("complaints")
-                .insert([complaint]);
-
-            if (error) {
-                throw error;
+            if (!ALLOWED_TYPES.includes(evidence.type)) {
+                throw new Error("Unsupported evidence file type.");
             }
 
-            complaintForm.reset();
-
-            alert(
-                "Complaint submitted successfully!\n\n" +
-                "Your reference number is: " + reportCode +
-                "\n\nStatus: Pending review.\n\n" +
-                "Keep this reference number for your records."
-            );
-
-        } catch (error) {
-            console.error("Complaint submission error:", error);
-
-            alert(
-                "Your complaint could not be submitted.\n\n" +
-                "Please check your internet connection and try again."
-            );
-
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Submit Complaint";
+            if (evidence.size > MAX_FILE_SIZE) {
+                throw new Error("Evidence file must not exceed 5 MB.");
+            }
         }
-    });
-}
+
+        // GENERATE REFERENCE
+
+        const reportCode =
+            "ASJ-" + crypto.randomUUID()
+                .replace(/-/g, "")
+                .substring(0, 10)
+                .toUpperCase();
+
+        let evidencePath = null;
+
+        // UPLOAD EVIDENCE FIRST
+
+        if (evidence) {
+
+            const extensionMap = {
+                "image/jpeg": "jpg",
+                "image/png": "png",
+                "image/webp": "webp",
+                "application/pdf": "pdf"
+            };
+
+            const extension = extensionMap[evidence.type];
+
+            const filePath =
+                "reports/" +
+                reportCode +
+                "/" +
+                crypto.randomUUID() +
+                "." +
+                extension;
+
+            const { data: uploadData, error: uploadError } =
+                await supabaseClient.storage
+                    .from("complaint-evidence")
+                    .upload(filePath, evidence, {
+                        cacheControl: "3600",
+                        contentType: evidence.type,
+                        upsert: false
+                    });
+
+            if (uploadError) {
+                throw uploadError;
+            }
+
+            evidencePath = uploadData.path;
+        }
+
+        // SAVE COMPLAINT
+
+        const { error: insertError } = await supabaseClient
+            .from("complaints")
+            .insert({
+                report_code: reportCode,
+                reported_phone: phone,
+                category: category,
+                incident_date: date,
+                description: description,
+                reporter_name: reporter || null,
+                contact_email: email || null,
+                evidence_path: evidencePath,
+                status: "pending"
+            });
+
+        if (insertError) {
+            throw insertError;
+        }
+
+        // SUCCESS
+
+        complaintForm.reset();
+
+        alert(
+            "Complaint submitted successfully!\n\n" +
+            "Your reference number is:\n" +
+            reportCode +
+            "\n\nYour complaint will be reviewed."
+        );
+
+    } catch (error) {
+
+        console.error("Submission error:", error);
+
+        alert("Submission failed: " + error.message);
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Complaint";
+
+    }
+
+});
