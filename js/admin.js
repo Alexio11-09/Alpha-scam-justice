@@ -1,12 +1,21 @@
 // © 2026 ALPHA SCAM JUSTICE
-// Secure integrated administrator dashboard
+// Secure Hidden Administrator Dashboard
+
+"use strict";
+
+// ==========================================
+// 1. SUPABASE CONNECTION
+// ==========================================
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
 );
 
-// ELEMENTS
+
+// ==========================================
+// 2. ELEMENTS
+// ==========================================
 
 const loginSection = document.getElementById("loginSection");
 const dashboardSection = document.getElementById("dashboardSection");
@@ -17,35 +26,65 @@ const loginMessage = document.getElementById("loginMessage");
 const dashboardMessage = document.getElementById("dashboardMessage");
 const complaintsList = document.getElementById("complaintsList");
 
-const loginButton = loginForm.querySelector('button[type="submit"]');
+const loginButton = loginForm.querySelector(
+    'button[type="submit"]'
+);
 
-const adminTab = document.getElementById("adminTab");
-const publicTab = document.getElementById("publicTab");
-
-const logo = document.querySelector(".logo");
+const logo = document.getElementById("secretAdminLogo");
 
 
-// HIDE ADMIN BUTTON FROM PUBLIC VISITORS
+// ==========================================
+// 3. HIDE ADMIN INTERFACE INITIALLY
+// ==========================================
 
-if (adminTab) {
-    adminTab.style.display = "none";
+function hideAdminInterface() {
+    document.getElementById("adminView").hidden = true;
 }
 
+hideAdminInterface();
 
-// SHOW LOGIN
 
-function showLogin() {
-    loginSection.hidden = false;
-    dashboardSection.hidden = true;
+// ==========================================
+// 4. PANEL CONTROL
+// ==========================================
+
+function openAdminPanel() {
+    window.showPanel("admin");
 
     loginMessage.textContent = "";
 }
 
+function returnToPublic() {
+    complaintsList.innerHTML = "";
 
-// SHOW DASHBOARD
+    dashboardMessage.textContent = "";
+
+    loginForm.reset();
+
+    loginMessage.textContent = "";
+
+    window.showPanel("public");
+}
+
+
+// ==========================================
+// 5. LOGIN SCREEN
+// ==========================================
+
+function showLogin() {
+    loginSection.hidden = false;
+
+    dashboardSection.hidden = true;
+}
+
+
+// ==========================================
+// 6. DASHBOARD SCREEN
+// ==========================================
 
 function showDashboard(user) {
     loginSection.hidden = true;
+
     dashboardSection.hidden = false;
 
     document.getElementById("adminWelcome").textContent =
@@ -53,20 +92,9 @@ function showDashboard(user) {
 }
 
 
-// RETURN TO PUBLIC
-
-function returnToPublic() {
-    localStorage.setItem("asj_selected_panel", "public");
-
-    if (typeof window.showPanel === "function") {
-        window.showPanel("public");
-    }
-
-    showLogin();
-}
-
-
-// VERIFY ADMIN PERMISSIONS
+// ==========================================
+// 7. VERIFY ADMIN PERMISSIONS
+// ==========================================
 
 async function verifyAdmin() {
     const { data, error } = await supabaseClient.rpc(
@@ -74,7 +102,8 @@ async function verifyAdmin() {
     );
 
     if (error) {
-        console.error("Admin verification failed:", error);
+        console.error("Admin verification error:", error);
+
         return false;
     }
 
@@ -82,42 +111,57 @@ async function verifyAdmin() {
 }
 
 
-// CHECK SESSION AFTER PAGE LOAD
+// ==========================================
+// 8. CHECK EXISTING SESSION
+// ==========================================
 
 async function checkSession() {
-    const { data, error } = await supabaseClient.auth.getUser();
+    try {
+        const { data, error } =
+            await supabaseClient.auth.getUser();
 
-    if (error || !data.user) {
-        showLogin();
-        return;
+        if (error || !data.user) {
+            return false;
+        }
+
+        const authorised = await verifyAdmin();
+
+        if (!authorised) {
+            await supabaseClient.auth.signOut();
+
+            return false;
+        }
+
+        // Restore admin panel after refresh.
+
+        openAdminPanel();
+
+        showDashboard(data.user);
+
+        await loadComplaints();
+
+        return true;
+
+    } catch (error) {
+        console.error("Session check failed:", error);
+
+        return false;
     }
-
-    const authorised = await verifyAdmin();
-
-    if (!authorised) {
-        await supabaseClient.auth.signOut();
-
-        showLogin();
-
-        loginMessage.textContent =
-            "Access denied. Administrator account required.";
-
-        return;
-    }
-
-    showDashboard(data.user);
-
-    loadComplaints();
 }
 
 
-// HIDDEN FIVE-TAP LOGO ACCESS
+// ==========================================
+// 9. HIDDEN FIVE-TAP LOGO ACCESS
+// ==========================================
 
 let logoTapCount = 0;
+
 let logoTapTimer = null;
 
 if (logo) {
-    logo.addEventListener("click", async (event) => {
+
+    logo.addEventListener("click", async function(event) {
+
         event.preventDefault();
 
         logoTapCount++;
@@ -129,36 +173,47 @@ if (logo) {
         }, 2000);
 
         if (logoTapCount >= 5) {
+
             logoTapCount = 0;
 
             clearTimeout(logoTapTimer);
 
-            localStorage.setItem("asj_selected_panel", "admin");
+            openAdminPanel();
 
-            if (typeof window.showPanel === "function") {
-                window.showPanel("admin");
+            const authenticated = await checkSession();
+
+            if (!authenticated) {
+                showLogin();
             }
-
-            await checkSession();
         }
     });
 }
 
 
-// LOGIN
+// ==========================================
+// 10. ADMIN LOGIN
+// ==========================================
 
-loginForm.addEventListener("submit", async (event) => {
+loginForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     loginButton.disabled = true;
+
     loginButton.textContent = "Signing in...";
 
     loginMessage.textContent = "";
 
-    const email = document.getElementById("adminEmail").value.trim();
-    const password = document.getElementById("adminPassword").value;
+    const email = document
+        .getElementById("adminEmail")
+        .value.trim();
+
+    const password = document
+        .getElementById("adminPassword")
+        .value;
 
     try {
+
         const { data, error } =
             await supabaseClient.auth.signInWithPassword({
                 email,
@@ -172,10 +227,11 @@ loginForm.addEventListener("submit", async (event) => {
         const authorised = await verifyAdmin();
 
         if (!authorised) {
+
             await supabaseClient.auth.signOut();
 
             throw new Error(
-                "This account is not authorised as an administrator."
+                "Access denied. Administrator account required."
             );
         }
 
@@ -183,24 +239,40 @@ loginForm.addEventListener("submit", async (event) => {
 
         showDashboard(data.user);
 
-        loadComplaints();
+        await loadComplaints();
 
     } catch (error) {
+
         loginMessage.textContent = error.message;
 
     } finally {
+
         loginButton.disabled = false;
+
         loginButton.textContent = "Secure Login →";
     }
 });
 
 
-// LOAD COMPLAINTS
+// ==========================================
+// 11. LOAD COMPLAINTS
+// ==========================================
 
 async function loadComplaints() {
+
     complaintsList.innerHTML = "";
 
     dashboardMessage.textContent = "Loading complaints...";
+
+    const authorised = await verifyAdmin();
+
+    if (!authorised) {
+
+        dashboardMessage.textContent =
+            "Your administrator session is no longer valid.";
+
+        return;
+    }
 
     const { data, error } = await supabaseClient
         .from("complaints")
@@ -208,6 +280,7 @@ async function loadComplaints() {
         .order("created_at", { ascending: false });
 
     if (error) {
+
         dashboardMessage.textContent =
             "Could not load complaints: " + error.message;
 
@@ -218,25 +291,32 @@ async function loadComplaints() {
         data.length + " complaint(s) found.";
 
     if (data.length === 0) {
-        const emptyMessage = document.createElement("p");
 
-        emptyMessage.textContent =
+        const message = document.createElement("p");
+
+        message.textContent =
             "No complaints have been submitted yet.";
 
-        complaintsList.appendChild(emptyMessage);
+        complaintsList.appendChild(message);
 
         return;
     }
 
-    data.forEach((complaint) => {
+    data.forEach(complaint => {
 
         const card = document.createElement("article");
 
         card.className = "complaint-form";
 
+        // REPORT CODE
+
         const heading = document.createElement("h2");
 
         heading.textContent = complaint.report_code;
+
+        card.appendChild(heading);
+
+        // COMPLAINT DETAILS
 
         const details = document.createElement("div");
 
@@ -249,8 +329,10 @@ async function loadComplaints() {
             ["Description", complaint.description],
             ["Reporter", complaint.reporter_name || "Not provided"],
             ["Email", complaint.contact_email || "Not provided"],
-            ["Submitted", new Date(complaint.created_at).toLocaleString()],
-            ["Status", complaint.status]
+            ["Submitted", new Date(
+                complaint.created_at
+            ).toLocaleString()],
+            ["Current status", complaint.status]
         ];
 
         fields.forEach(([label, value]) => {
@@ -270,6 +352,7 @@ async function loadComplaints() {
             details.appendChild(row);
         });
 
+        card.appendChild(details);
 
         // STATUS SELECTOR
 
@@ -277,12 +360,14 @@ async function loadComplaints() {
 
         statusSelect.className = "admin-status";
 
-        [
+        const statuses = [
             "pending",
             "under_review",
             "verified",
             "rejected"
-        ].forEach(status => {
+        ];
+
+        statuses.forEach(status => {
 
             const option = document.createElement("option");
 
@@ -296,6 +381,7 @@ async function loadComplaints() {
 
         statusSelect.value = complaint.status;
 
+        card.appendChild(statusSelect);
 
         // UPDATE BUTTON
 
@@ -307,41 +393,46 @@ async function loadComplaints() {
 
         updateButton.textContent = "Update Status";
 
-        updateButton.addEventListener("click", async () => {
+        updateButton.addEventListener("click", async function() {
 
             updateButton.disabled = true;
 
             updateButton.textContent = "Updating...";
 
-            const { error } = await supabaseClient
-                .from("complaints")
-                .update({
-                    status: statusSelect.value
-                })
-                .eq("id", complaint.id);
+            try {
 
-            if (error) {
+                const stillAuthorised = await verifyAdmin();
+
+                if (!stillAuthorised) {
+                    throw new Error("Administrator access expired.");
+                }
+
+                const { error } = await supabaseClient
+                    .from("complaints")
+                    .update({
+                        status: statusSelect.value
+                    })
+                    .eq("id", complaint.id);
+
+                if (error) {
+                    throw error;
+                }
+
+                alert("Complaint status updated successfully.");
+
+                await loadComplaints();
+
+            } catch (error) {
 
                 alert("Update failed: " + error.message);
 
-            } else {
+            } finally {
 
-                alert("Complaint status updated.");
+                updateButton.disabled = false;
 
-                loadComplaints();
+                updateButton.textContent = "Update Status";
             }
-
-            updateButton.disabled = false;
-
-            updateButton.textContent = "Update Status";
         });
-
-
-        card.appendChild(heading);
-
-        card.appendChild(details);
-
-        card.appendChild(statusSelect);
 
         card.appendChild(updateButton);
 
@@ -350,36 +441,43 @@ async function loadComplaints() {
 }
 
 
-// REFRESH COMPLAINTS
+// ==========================================
+// 12. REFRESH COMPLAINTS
+// ==========================================
 
-document.getElementById("refreshButton").addEventListener("click", () => {
-    loadComplaints();
-});
+document
+    .getElementById("refreshButton")
+    .addEventListener("click", async function() {
 
+        await loadComplaints();
 
-// LOGOUT
-
-document.getElementById("logoutButton").addEventListener("click", async () => {
-
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-        alert("Could not sign out: " + error.message);
-        return;
-    }
-
-    complaintsList.innerHTML = "";
-
-    dashboardMessage.textContent = "";
-
-    loginForm.reset();
-
-    loginMessage.textContent = "";
-
-    returnToPublic();
-});
+    });
 
 
-// INITIALISE
+// ==========================================
+// 13. LOGOUT
+// ==========================================
+
+document
+    .getElementById("logoutButton")
+    .addEventListener("click", async function() {
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+
+            alert("Could not sign out: " + error.message);
+
+            return;
+        }
+
+        returnToPublic();
+
+    });
+
+
+// ==========================================
+// 14. AUTOMATIC SESSION RESTORATION
+// ==========================================
 
 checkSession();
